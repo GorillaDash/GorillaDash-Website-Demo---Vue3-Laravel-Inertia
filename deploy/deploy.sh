@@ -33,10 +33,14 @@ OVERLAY="${ROOT}/deploy/k8s/overlays/${COUNTRY}"
 # renamed it.
 EXPECTED_CONTEXT="${KUBE_CONTEXT:-gke_${PROJECT_ID}_${REGION}_${CLUSTER}}"
 
-# Pull credentials into kubeconfig if that context isn't there yet.
-if ! kubectl config get-contexts -o name 2>/dev/null | grep -qx "${EXPECTED_CONTEXT}"; then
-  echo ">> Context ${EXPECTED_CONTEXT} not in kubeconfig — fetching credentials from GKE..."
-  gcloud container clusters get-credentials "${CLUSTER}" --region "${REGION}" --project "${PROJECT_ID}"
+# Pull credentials into kubeconfig if that context isn't there yet, or if it points at
+# the cluster's IP endpoint, which accepts only a few addresses. The DNS endpoint is
+# authorised by IAM, so it works from any network.
+CONTEXT_CLUSTER="$(kubectl config view -o jsonpath="{.contexts[?(@.name==\"${EXPECTED_CONTEXT}\")].context.cluster}" 2>/dev/null || true)"
+CONTEXT_SERVER="$(kubectl config view -o jsonpath="{.clusters[?(@.name==\"${CONTEXT_CLUSTER}\")].cluster.server}" 2>/dev/null || true)"
+if [[ -z "${CONTEXT_CLUSTER}" || "${CONTEXT_SERVER}" != *.gke.goog ]]; then
+  echo ">> Context ${EXPECTED_CONTEXT} missing or not on the DNS endpoint — fetching credentials from GKE..."
+  gcloud container clusters get-credentials "${CLUSTER}" --region "${REGION}" --project "${PROJECT_ID}" --dns-endpoint
 fi
 
 # Pin every kubectl call below to that context without changing your global

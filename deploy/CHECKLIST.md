@@ -59,7 +59,7 @@ Baked-in defaults (override with env vars if needed):
 - [ ] Point kubectl at it:
   ```bash
   gcloud container clusters get-credentials gorilladash-cluster \
-    --region us-west1 --project gorilla-dash-178800
+    --region us-west1 --project gorilla-dash-178800 --dns-endpoint
   ```
 - [ ] Confirm the **active context** is this cluster (not n8n/mcp/prerender/etc.):
   ```bash

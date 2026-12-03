@@ -55,7 +55,7 @@ help: ## Show this help
 
 # ── Cluster context ──────────────────────────────────────────────────────────
 context: ## Point kubectl at the target GKE cluster
-	gcloud container clusters get-credentials $(CLUSTER) --region $(REGION) --project $(PROJECT_ID)
+	gcloud container clusters get-credentials $(CLUSTER) --region $(REGION) --project $(PROJECT_ID) --dns-endpoint
 
 check-context: ## Show current vs expected kubectl context
 	@echo "current : $$(kubectl config current-context 2>/dev/null)"
