@@ -149,7 +149,7 @@ jobs:
           location: ${{ env.REGION }}
           project_id: ${{ env.PROJECT_ID }}
           context_name: gke_${{ env.PROJECT_ID }}_${{ env.REGION }}_${{ env.CLUSTER }}
-          dns_based_endpoint: true
+          use_dns_based_endpoint: true
 
       - name: Deploy to GKE
         env:
