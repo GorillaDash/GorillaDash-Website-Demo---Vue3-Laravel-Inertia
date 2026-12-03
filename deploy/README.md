@@ -85,7 +85,7 @@ country).
 
 **C. Cluster access** _(once)_
 
-- [ ] `gcloud container clusters get-credentials gorilladash-cluster --region us-west1 --project gorilla-dash-178800`
+- [ ] `gcloud container clusters get-credentials gorilladash-cluster --region us-west1 --project gorilla-dash-178800 --dns-endpoint`
 - [ ] `kubectl get nodes` returns the cluster's nodes
 
 **C2. CI deploy credentials** _(A2 once per project, C2 once per repo)_
