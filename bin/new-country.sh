@@ -247,6 +247,8 @@ Still to do — none of this is scripted (needs auth, or a real value):
    # then uncomment global-static-ip-name in ${DST}/ingress.yaml
    # Cloud SQL: create database ${DB_NAME} + a DB user on gorilladash-client-v2
    make wi-bind COUNTRY=${COUNTRY}
+   then ask a Gorilla Dash maintainer to give github-deployer the namespace ${NS}
+   (docs/client-site-deploy-accounts.md in GorillaDash/GorillaDash), or CI deploys get Forbidden
 
 3) Secret (per namespace, kept out of apply -k):
    cp ${DST}/secret.example.yaml ${DST}/secret.yaml   # gitignored; fill it in

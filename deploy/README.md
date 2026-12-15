@@ -90,8 +90,9 @@ country).
 
 **C2. CI deploy credentials** _(A2 once per project, C2 once per repo)_
 
-- [ ] `make ci-sa` — the `github-deployer` service account and its roles. Already
-      done on an existing project; shared by every client repo.
+- [ ] The `github-deployer` service account and its access, set up by a Gorilla Dash
+      maintainer: once per project, and again for each new namespace and Artifact
+      Registry repository ([deploy accounts record](https://github.com/GorillaDash/GorillaDash/blob/main/docs/client-site-deploy-accounts.md)).
 - [ ] `make ci-bind` — admits THIS repo to the shared OIDC provider and binds it
       to that account. `make bootstrap` runs it, and without it the repo's first
       `deploy.yml` run fails on _Authenticate to Google Cloud_. See
@@ -294,12 +295,13 @@ make deploy COUNTRY=<c> TAG=<sha>
 
 ### One-time GCP setup
 
-Two idempotent `make` targets. The split is the point: the deployer service
-account is once per **GCP project**, admitting a repo to it is once per **repo**
-— same shape as `wi-gsa` / `wi-bind` for the Cloud SQL identity.
+The deployer service account, and what it may touch, are set up by a Gorilla Dash
+maintainer rather than from this repository: once per **GCP project**, and again for
+each new namespace and Artifact Registry repository. The commands are in the
+[deploy accounts record](https://github.com/GorillaDash/GorillaDash/blob/main/docs/client-site-deploy-accounts.md) in GorillaDash/GorillaDash. Admitting a repo to it is
+once per **repo**:
 
 ```bash
-make ci-sa     # once per GCP project: creates github-deployer + grants its roles
 make ci-bind   # once per client repo: admits THIS repo, then checks the secrets
 ```
 

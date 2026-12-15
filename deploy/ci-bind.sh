@@ -50,10 +50,10 @@ echo ">> repo    ${GH_REPO}"
 echo ">> project ${PROJECT_ID} (${PROJECT_NUMBER})"
 echo ">> deployer ${SA}"
 
-# 1) The deployer SA is once per PROJECT, not per repo — `make ci-sa` creates it
-#    and grants its roles. Refuse rather than create it here with no roles.
+# 1) The deployer SA is once per PROJECT, not per repo, and a Gorilla Dash
+#    maintainer creates it and grants its access. Refuse rather than create it here.
 gcloud iam service-accounts describe "${SA}" --project="${PROJECT_ID}" >/dev/null 2>&1 \
-  || { echo "!! ${SA} does not exist — run 'make ci-sa' first (once per GCP project)"; exit 1; }
+  || { echo "!! ${SA} does not exist — a Gorilla Dash maintainer sets it up (docs/client-site-deploy-accounts.md in GorillaDash/GorillaDash)"; exit 1; }
 
 # 2) Pool.
 if ! gcloud iam workload-identity-pools describe "${POOL}" \

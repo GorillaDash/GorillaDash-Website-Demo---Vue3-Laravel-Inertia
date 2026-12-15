@@ -9,10 +9,11 @@ name: deploy
 #
 # Secrets alone are not enough: the repo must also be admitted to the SHARED
 # OIDC provider and bound to that service account, which is per-repo and is what
-# `make ci-sa` (once per project) + `make ci-bind` (once per repo, and part of
-# `make bootstrap`) do. Skip it and the Authenticate step below fails with
-# `unauthorized_client: the given credential is rejected by the attribute
-# condition`. See deploy/README.md → CI deploy → One-time GCP setup.
+# `make ci-bind` does (once per repo, and part of `make bootstrap`). Skip `ci-bind`
+# and the Authenticate step below fails with `unauthorized_client: the given
+# credential is rejected by the attribute condition`. The account itself is set
+# up by a Gorilla Dash maintainer. See deploy/README.md → CI deploy → One-time GCP
+# setup.
 
 on:
   workflow_dispatch:
@@ -24,7 +25,8 @@ on:
         default: usa
         options:
           - usa
-          # Add a new country here once its overlay + secret + WI binding exist.
+          # Add a new country here once its overlay + secret + WI binding exist, and a
+          # Gorilla Dash maintainer has given github-deployer its namespace.
       force_build:
         description: 'Rebuild even if this commit is already in Artifact Registry'
         type: boolean
