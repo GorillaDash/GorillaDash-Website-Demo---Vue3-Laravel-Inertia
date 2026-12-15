@@ -41,9 +41,10 @@ Baked-in defaults (override with env vars if needed):
 
 **A2. CI deploy credentials** _(once per project)_ — what `deploy.yml` authenticates as
 
-- [ ] `make ci-sa` — creates `github-deployer` and grants it Cloud Build / GKE /
-      Artifact Registry / staging-bucket roles. Shared by every client repo in
-      the project, so on an existing project this is already done.
+- [ ] The `github-deployer` service account and its access: set up by a Gorilla Dash
+      maintainer once per project, then for each new namespace and Artifact Registry
+      repository ([deploy accounts record](https://github.com/GorillaDash/GorillaDash/blob/main/docs/client-site-deploy-accounts.md)). On an existing project only the
+      new namespace and repository are added.
 
 **B. Artifact Registry** — where the Docker images live
 
@@ -95,6 +96,9 @@ cluster and DB are on different VPCs, so a DB private IP just times out)_
 - [ ] Never hand-write the provider's `--attribute-condition` from a template —
       it replaces the list and takes every other client's deploy offline. See
       `deploy/README.md` → CI deploy.
+- [ ] Per country, not per repo: a Gorilla Dash maintainer gives `github-deployer`
+      the new namespace ([deploy accounts record](https://github.com/GorillaDash/GorillaDash/blob/main/docs/client-site-deploy-accounts.md)). Without it
+      the country's first `deploy.yml` run stops at `kubectl apply` with Forbidden.
 
 **E. Domain + static IP**
 

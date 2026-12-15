@@ -131,8 +131,9 @@ version. Summary:
 - [ ] Global static IP per country (`gcloud compute addresses create <slug>-usa-ip --global`).
 - [ ] Cloud Armor origin lockdown: `deploy/setup-cloud-armor.sh` (the
       weekly `Refresh cloudflare-only` workflow in GorillaDash/GorillaDash keeps it current).
-- [ ] GitHub deploy credentials (WIF, no keys): `make ci-sa` (once per GCP
-      project) + `make ci-bind` (once per **repo** — `make bootstrap` runs it).
+- [ ] GitHub deploy credentials (WIF, no keys): `github-deployer` access to this site's
+      namespace and Artifact Registry repository (a Gorilla Dash maintainer;
+      [deploy accounts record](https://github.com/GorillaDash/GorillaDash/blob/main/docs/client-site-deploy-accounts.md)) + `make ci-bind` (once per **repo** — `make bootstrap` runs it).
       `ci-bind` admits this repo to the shared OIDC provider, binds it to the
       deployer SA, and checks that `GCP_WIF_PROVIDER` + `GCP_SA_EMAIL` (org
       secrets) are visible here. Without it the first `deploy.yml` run dies on

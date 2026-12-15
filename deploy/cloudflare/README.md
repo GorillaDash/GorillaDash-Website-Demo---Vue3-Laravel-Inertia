@@ -84,7 +84,7 @@ client adds its host to the set instead of four rules to the zone.
   win. Others wait (up to `CLOUDFLARE_LOCK_WAIT_SECONDS`, 300); a lock older than
   `CLOUDFLARE_LOCK_STALE_SECONDS` (600) is a run that died holding it and is broken.
   `CLOUDFLARE_LOCK_BUCKET` overrides the bucket. Locally that is your `gcloud` login; in
-  CI it is `github-deployer` (`roles/storage.admin`), which is why the workflow
+  CI it is `github-deployer` (Storage Object Admin on `gorilla-dash-178800_cloudbuild`), which is why the workflow
   authenticates to Google Cloud.
 - **The expression has a ceiling** — 4096 characters, roughly a hundred hosts per zone.
 

@@ -99,23 +99,10 @@ wi-bind: ## Bind this country's KSA to the GSA via Workload Identity (COUNTRY=<c
 	  --member="serviceAccount:$(PROJECT_ID).svc.id.goog[$(NS)/hungry-gorilla]"
 
 # ── CI deploy credentials (GitHub Actions → GCP over OIDC) ─────────────────────
-# Same split as wi-gsa/wi-bind above: the service account is once per PROJECT,
-# admitting a repo to it is once per REPO. Skipping the second one is what makes
-# a new client's first `deploy.yml` run die on "Authenticate to Google Cloud".
-ci-sa: ## One-time per PROJECT: create the CI deployer SA + grant its roles
-	@gcloud iam service-accounts describe $(CI_SA) --project=$(PROJECT_ID) >/dev/null 2>&1 \
-	  || gcloud iam service-accounts create $(CI_SA_NAME) --project=$(PROJECT_ID) \
-	       --display-name="GitHub Actions deployer"
-	@# Submit Cloud Builds, roll out to GKE, push images, stage build source.
-	@# add-iam-policy-binding is idempotent, so this is safe to re-run.
-	@for role in roles/cloudbuild.builds.editor roles/container.developer \
-	             roles/artifactregistry.writer roles/storage.admin \
-	             roles/iam.serviceAccountUser; do \
-	  gcloud projects add-iam-policy-binding $(PROJECT_ID) \
-	    --member="serviceAccount:$(CI_SA)" --role="$$role" --condition=None >/dev/null \
-	    && echo "   $$role"; \
-	done
-
+# The deployer service account and its access are set up by a Gorilla Dash
+# maintainer (docs/client-site-deploy-accounts.md in GorillaDash/GorillaDash).
+# Admitting a repo to it is once per REPO, and skipping that is what makes a new
+# client's first `deploy.yml` run die on "Authenticate to Google Cloud".
 ci-bind: ## One-time per REPO: let THIS repo's Actions deploy via OIDC (no keys)
 	@PROJECT_ID=$(PROJECT_ID) SA=$(CI_SA) ./deploy/ci-bind.sh
 
@@ -235,6 +222,6 @@ test: ## Run the Pest suite
 	php artisan test --compact
 
 .PHONY: help context check-context build deploy deploy-usa ship rollback \
-        build-cloud ship-cloud wi-gsa wi-bind ci-sa ci-bind \
+        build-cloud ship-cloud wi-gsa wi-bind ci-bind \
         pods status logs-web logs-ssr logs-worker logs-scheduler restart scale-worker \
         migrate shell secret test
