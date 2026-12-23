@@ -155,6 +155,17 @@ COUNTRY=usa ./deploy/deploy.sh             # migrate + roll out USA (repeat per 
 country's DB, then `kubectl apply -k overlays/<country>` and waits for web +
 scheduler + worker. Roll back with `TAG=<old-sha> COUNTRY=usa ./deploy/deploy.sh`.
 
+`deploy/Dockerfile` names the phpredis version it installs (`redis-6.3.0`). Without a
+version, a build that cannot reuse the cached layer takes whatever release is newest.
+With phpredis 6.4.0, released on 2026-12-22, that build can stop with
+`Cannot find php_phpser_api.h`, because `install-php-extensions` gives the new `phpser`
+build option an answer meant for another one
+([issue 1414](https://github.com/mlocati/docker-php-extension-installer/issues/1414)),
+or it can pass and ship the new version unannounced. To upgrade phpredis, change that
+line. If a country's `config.env` puts the cache, the sessions or the queue on Redis
+(the overlay here keeps all three in the database), also check that the site and the
+queue worker still read what the old version wrote.
+
 > Config-only change (edited `config.env`)? Re-run `deploy.sh`, then
 > `kubectl -n hungry-gorilla-<c> rollout restart deploy` so pods re-read it.
 

@@ -96,7 +96,9 @@ WORKDIR /app
 # X-Powered-By response header (info disclosure hardening). The companion
 # `Server: …Caddy` leak never reaches a visitor either: Cloudflare replaces the
 # header with its own on every proxied response.
-RUN install-php-extensions pdo_mysql pdo_pgsql opcache pcntl redis \
+# redis: named by version, so a new phpredis release reaches the image only when this line
+# changes (deploy/README.md, "Deploy (subsequent releases)").
+RUN install-php-extensions pdo_mysql pdo_pgsql opcache pcntl redis-6.3.0 \
  && echo 'expose_php = Off' > "${PHP_INI_DIR}/conf.d/zz-hardening.ini"
 
 # App source (node_modules/vendor/.env excluded via .dockerignore) ...
